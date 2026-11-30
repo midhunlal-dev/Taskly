@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %} Taskly-home {% endblock %}
+
+{% block content %}
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <span class="badge"><i class="fa-solid fa-star"></i> Organize • Plan • Achieve</span>
+        <h1>Welcome to <span class="accent">Taskly</span></h1>
+        <p class="lead">Keep track of your tasks, stay productive, and achieve your goals with ease.</p>
+        <div class="hero-buttons">
+          <a href="login.html" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+          <a href="register.html" class="btn btn-outline"><i class="fa-solid fa-user-plus"></i> Register</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="270" cy="410" rx="210" ry="22" fill="#d8dad6"/>
+          <circle cx="300" cy="190" r="170" fill="#e1ede6"/>
+          <!-- clipboard -->
+          <g transform="rotate(5 300 220)">
+            <rect x="190" y="60" width="240" height="330" rx="18" fill="#1f2a30"/>
+            <rect x="204" y="84" width="212" height="292" rx="6" fill="#fbf4e3"/>
+            <rect x="268" y="40" width="84" height="46" rx="12" fill="#b99a64" stroke="#1f2a30" stroke-width="5"/>
+            <circle cx="310" cy="58" r="7" fill="#fbf4e3"/>
+            <g fill="#117a50">
+              <rect x="222" y="124" width="30" height="30" rx="5"/>
+              <rect x="222" y="184" width="30" height="30" rx="5" fill="#e6dcc3" stroke="#117a50" stroke-width="3"/>
+              <rect x="222" y="244" width="30" height="30" rx="5"/>
+              <rect x="222" y="304" width="30" height="30" rx="5"/>
+            </g>
+            <g fill="none" stroke="#0b4f35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M228 140l7 7 13-15"/><path d="M228 200l7 7 13-15"/>
+              <path d="M228 260l7 7 13-15"/><path d="M228 320l7 7 13-15"/>
+            </g>
+            <g stroke-linecap="round">
+              <path d="M268 132h128M268 148h100" stroke="#1f2a30" stroke-width="5"/>
+              <path d="M268 192h128M268 208h90" stroke="#1f2a30" stroke-width="5"/>
+              <path d="M268 252h128M268 268h104" stroke="#1f2a30" stroke-width="5"/>
+              <path d="M268 312h128M268 328h96" stroke="#1f2a30" stroke-width="5"/>
+            </g>
+          </g>
+          <!-- clock -->
+          <ellipse cx="120" cy="140" rx="68" ry="78" fill="#0f6b45"/>
+          <ellipse cx="128" cy="140" rx="60" ry="70" fill="#fbf4e3" stroke="#0b4f35" stroke-width="4"/>
+          <g stroke="#1f2a30" stroke-width="4" stroke-linecap="round" fill="none">
+            <path d="M128 140V92"/><path d="M128 140l-28-14"/>
+          </g>
+          <circle cx="128" cy="140" r="5" fill="#1f2a30"/>
+          <!-- plants -->
+          <g fill="#17754a" stroke="#0b3d2a" stroke-width="3">
+            <path d="M110 340c-45-10-70-40-60-70 40 5 65 30 60 70z"/>
+            <path d="M120 340c-10-50 10-90 45-110 20 40 0 85-45 110z"/>
+            <path d="M115 340c10-45 40-70 80-75-5 40-35 70-80 75z"/>
+            <path d="M410 330c10-60 30-100 70-130 25 50 0 105-70 130z"/>
+            <path d="M425 340c-30-20-45-50-30-75 35 10 45 40 30 75z"/>
+          </g>
+          <path d="M70 340h110l-14 70h-82z" fill="#1f2a30"/>
+          <path d="M392 360h96l-10 52h-76z" fill="#1f2a30"/>
+          <!-- sparkles -->
+          <g fill="#117a50">
+            <path d="M200 20l8 18 18 8-18 8-8 18-8-18-18-8 18-8z"/>
+            <path d="M360 40l6 12 12 6-12 6-6 12-6-12-12-6 12-6z"/>
+            <circle cx="470" cy="150" r="7"/><circle cx="60" cy="240" r="5"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="features">
+      <article class="feature">
+        <span class="icon"><i class="fa-solid fa-bolt"></i></span>
+        <h3>Be Productive</h3>
+        <p>Manage your tasks efficiently.</p>
+      </article>
+      <article class="feature">
+        <span class="icon"><i class="fa-solid fa-chart-simple"></i></span>
+        <h3>Track Progress</h3>
+        <p>See your progress at a glance.</p>
+      </article>
+      <article class="feature">
+        <span class="icon"><i class="fa-solid fa-bell"></i></span>
+        <h3>Never Miss Anything</h3>
+        <p>Get reminders for your tasks.</p>
+      </article>
+      <article class="feature">
+        <span class="icon"><i class="fa-solid fa-heart"></i></span>
+        <h3>Simple &amp; Easy</h3>
+        <p>A clean and user-friendly interface.</p>
+      </article>
+    </section>
+  </main>
+{% endblock %}
+
+ 
