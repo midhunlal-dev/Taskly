@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/dashboard.css'%}">
+{% endblock %}
+
+{% block content %}
+<h1>hello {{user.username}}</h1>
+{% endblock %}

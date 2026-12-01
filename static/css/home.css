@@ -62,6 +62,34 @@ a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 
 
 
+.auth-div{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dash-btn { background: var(--green); }
+.logout-btn {background: #c00b0b;}
+.logout-btn,.dash-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  border: none;
+  color: #fff;
+}
+
+.dash-btn:hover { background: var(--green-dark); }
+.logout-btn:hover { background:rgb(170, 21, 21)); }
+
+
+
+
 /* ---------- Hero ---------- */
 .hero {
   display: grid;

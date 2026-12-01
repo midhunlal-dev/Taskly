@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Login{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/auth.css'%}">
+{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+  <span class="spark spark-1" aria-hidden="true"></span>
+  <span class="spark spark-2" aria-hidden="true"></span>
+
+  <div class="auth-card">
+    <span class="badge">Taskly Workspace</span>
+    <h1>Welcome Back</h1>
+
+    <form method="post" class="auth-form auth-form--plain">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+
+      {% if form.non_field_errors %}
+        <div class="form-error">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      {% for field in form %}
+        <div class="field-group">
+          <div class="field">
+            {{ field }}
+          </div>
+          {% for error in field.errors %}
+            <p class="field-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <div class="auth-row">
+        <label class="remember">
+          <input type="checkbox" name="remember_me"> Remember me
+        </label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="auth-btn">Login</button>
+    </form>
+
+    <p class="auth-switch">Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+  </div>
+</section>
+{% endblock %}

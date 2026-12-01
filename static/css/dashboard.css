@@ -1,0 +1,11 @@
+.dash-btn { background: var(--green); }
+.logout-btn {background: #ff0000;}
+.logout-btn,.dash-btn {
+  color: #fff;
+  padding: 8px 24px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .15);
+  transition: background .2s;
+}
+.logout-btn:hover,.dash-btn:hover { background: var(--green-dark); }
