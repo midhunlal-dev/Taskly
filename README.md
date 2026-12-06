@@ -4,13 +4,13 @@ A task manager where users register, log in, and manage tasks
 with priority, status and due dates.
 
 ## Features
--User registration and login
--Add, edit and delete tasks
--Filter by Completed / Incompleted / Pending
--Progress tracking
--Responsive design
+- User registration and login
+- Add, edit and delete tasks
+- Filter by Completed / Incompleted / Pending
+- Progress tracking
+- Responsive design
 
-##Tech
+## Tech
 Django, Python ,HTML, CSS
 
 ## Run locally
