@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/dashboard.css'%}">
+{% endblock %}
+
+{% block content %}
+<section class="dash">
+
+  <!-- LEFT: greeting + form -->
+  <aside class="dash-side">
+    <h1>Hello, {{ user.first_name|default:user.username }}</h1>
+  
+
+    <form method="post" class="task-form"
+          action="{% if editing %}{% url 'task_edit' editing.pk %}{% else %}{% url 'dashboard' %}{% endif %}">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <p class="field-error">{{ form.non_field_errors }}</p>
+      {% endif %}
+
+      <div class="form-field">
+        <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+        {{ form.title }}
+        {% for e in form.title.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+      </div>
+
+      <div class="form-field">
+        <label for="{{ form.description.id_for_label }}">Description</label>
+        {{ form.description }}
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="{{ form.priority.id_for_label }}">Priority</label>
+          {{ form.priority }}
+        </div>
+        <div class="form-field">
+          <label for="{{ form.status.id_for_label }}">Status</label>
+          {{ form.status }}
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="{{ form.due_date.id_for_label }}">{{ form.due_date.label }}</label>
+        {{ form.due_date }}
+        {% for e in form.due_date.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+      </div>
+
+      <button type="submit" class="task-submit">
+        {% if editing %}Save Changes{% else %}Add Task{% endif %}
+      </button>
+      {% if editing %}
+        <a href="{% url 'dashboard' %}" class="task-cancel">Cancel</a>
+      {% endif %}
+    </form>
+  </aside>
+
+  <!-- RIGHT: stats + task list -->
+  <div class="dash-main">
+    <div class="dash-head">
+      <h2 class="dash-title">Your Tasks ({{ tasks|length }})</h2>
+      {% if current %}<a href="{% url 'dashboard' %}" class="show-all">Show all</a>{% endif %}
+    </div>
+
+    <div class="stats">
+      <a href="?status=completed" class="stat {% if current == 'completed' %}active{% endif %}">
+        <span class="stat-label"><i class="fa-solid fa-check"></i> Completed</span>
+        <strong>{{ stats.completed }}</strong>
+      </a>
+      <a href="?status=incomplete" class="stat {% if current == 'incomplete' %}active{% endif %}">
+        <span class="stat-label"><i class="fa-solid fa-xmark"></i> Incomplete</span>
+        <strong>{{ stats.incomplete }}</strong>
+      </a>
+      <a href="?status=pending" class="stat {% if current == 'pending' %}active{% endif %}">
+        <span class="stat-label"><i class="fa-regular fa-clock"></i> Pending</span>
+        <strong>{{ stats.pending }}</strong>
+      </a>
+      <div class="stat">
+        <span class="stat-label"><i class="fa-solid fa-chart-simple"></i> Progress</span>
+        <span class="stat-text">{{ progress }}% Done</span>
+        <div class="bar"><span style="width: {{ progress }}%"></span></div>
+      </div>
+    </div>
+
+    <ul class="task-list">
+      {% for task in tasks %}
+      <li class="task {% if task.status == 'completed' %}is-done{% endif %}">
+
+        <form method="post" action="{% url 'task_toggle' task.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="check"
+                  aria-label="{% if task.status == 'completed' %}Mark as pending{% else %}Mark as completed{% endif %}">
+            <i class="fa-solid fa-check"></i>
+          </button>
+        </form>
+
+        <div class="task-body">
+          <span class="task-title">{{ task.title }}</span>
+          {% if task.description %}<p class="task-desc">{{ task.description }}</p>{% endif %}
+          <div class="task-meta">
+            <span class="tag prio-{{ task.priority }}">{{ task.get_priority_display }}</span>
+            <span class="tag st-{{ task.status }}">{{ task.get_status_display }}</span>
+            {% if task.due_date %}
+              <span class="due {% if task.is_overdue %}overdue{% endif %}">
+                <i class="fa-regular fa-calendar"></i> {{ task.due_date|date:"M d" }}
+              </span>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="task-actions">
+          <a href="{% url 'task_edit' task.pk %}" class="icon-btn edit" aria-label="Edit task">
+            <i class="fa-solid fa-pencil"></i>
+          </a>
+          <form method="post" action="{% url 'task_delete' task.pk %}"
+                onsubmit="return confirm('Delete this task?');">
+            {% csrf_token %}
+            <button type="submit" class="icon-btn delete" aria-label="Delete task">
+              <i class="fa-regular fa-trash-can"></i>
+            </button>
+          </form>
+        </div>
+      </li>
+      {% empty %}
+      <li class="empty">
+        <i class="fa-regular fa-clipboard"></i>
+        <p>No tasks here yet. Add one using the form.</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+</section>
+{% endblock %}

@@ -1,7 +1,6 @@
 from django.shortcuts import render,redirect
 from django.contrib import messages
 from django.contrib.auth import login
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from .forms import LoginForm, RegisterForm
 
@@ -36,8 +35,6 @@ class CustomLoginView(LoginView):
         return super().form_valid(form)
 
     
-@login_required
-def dashboard(request):
-    return render(request,'accounts/dashboard.html')
+
 
 
