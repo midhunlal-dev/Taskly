@@ -29,6 +29,7 @@ SECRET_KEY = os.environ.get("SECRET_KEY","dev-only-key-change-me")
 DEBUG = os.environ.get("DEBUG","True") == "True"
 
 ALLOWED_HOSTS = os.environ.get("ALLOWED_HOST","127.0.0.1,localhost").split(",")
+ALLOWED_HOSTS += [".onrender.com"]
 
 
 # Application definition
